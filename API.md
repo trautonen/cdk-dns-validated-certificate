@@ -70,7 +70,9 @@ const certificate = new DnsValidatedCertificate(this, 'CrossAccountCertificate',
     ),
     validationExternalId: 'domain-assume'
   }]
-})@resource[object Object]@resource[object Object]
+})
+@resource Custom::DnsValidatedCertificate
+@resource AWS::CertificateManager::Certificate
 ```
 
 
