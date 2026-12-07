@@ -1,5 +1,6 @@
 import { awscdk } from 'projen'
 import { LambdaRuntime } from 'projen/lib/awscdk'
+import { PullRequestLintTrigger } from 'projen/lib/github'
 import { NodePackageManager, NpmAccess, NpmConfig, ProseWrap, UpgradeDependenciesSchedule } from 'projen/lib/javascript'
 
 const awsSdkVersion = '^3.0.0'
@@ -50,6 +51,9 @@ const project = new awscdk.AwsCdkConstructLibrary({
   },
 
   githubOptions: {
+    pullRequestLintOptions: {
+      trigger: PullRequestLintTrigger.PULL_REQUEST,
+    },
     mergify: true,
     mergifyOptions: {
       rules: [
